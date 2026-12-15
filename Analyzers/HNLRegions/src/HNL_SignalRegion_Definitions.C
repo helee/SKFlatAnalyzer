@@ -1303,7 +1303,7 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
   if(HasFlag("SSDilepBDT") && !HasFlag("RunSyst")) isBDTVar = true;
 
   float MVAvalueIncl = EvaluateEventMVA(mN, "Incl", version, NCut, NTree, channel, LepTColl, ev, METv, param, w, isBDTVar); // true : fill MVA variables
-  float MVAvalueM100 = 0., MVAvalueM125 = 0., MVAvalueM150 = 0., MVAvalueM200 = 0., MVAvalueM250 = 0., MVAvalueM300 = 0., MVAvalueM400 = 0., MVAvalueM500 = 0.;
+  float MVAvalueM100 = 0., MVAvalueM125 = 0., MVAvalueM150 = 0., MVAvalueM200 = 0., MVAvalueM250 = 0., MVAvalueM300 = 0., MVAvalueM350 = 0., MVAvalueM400 = 0., MVAvalueM450 = 0., MVAvalueM500 = 0.;
 
   vector<Tau> TauColl;
 
@@ -1323,7 +1323,9 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
           MVAvalueM200 = EvaluateEventMVA("200", "Incl", version, "400", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM250 = EvaluateEventMVA("250", "Incl", version, "250", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM300 = EvaluateEventMVA("300", "Incl", version, "400", "1000", channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM350 = EvaluateEventMVA("350", "Incl", version, "200", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM400 = EvaluateEventMVA("400", "Incl", version, "250", "850",  channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM450 = EvaluateEventMVA("450", "Incl", version, "150", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM500 = EvaluateEventMVA("500", "Incl", version, "150", "1000", channel, LepTColl, ev, METv, param, w, false);
         }
         if(channel == EE){
@@ -1333,7 +1335,9 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
           MVAvalueM200 = EvaluateEventMVA("200", "Incl", version, "100", "700",  channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM250 = EvaluateEventMVA("250", "Incl", version, "100", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM300 = EvaluateEventMVA("300", "Incl", version, "200", "1000", channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM350 = EvaluateEventMVA("350", "Incl", version, "400", "850",  channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM400 = EvaluateEventMVA("400", "Incl", version, "150", "700",  channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM450 = EvaluateEventMVA("450", "Incl", version, "100", "850",  channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM500 = EvaluateEventMVA("500", "Incl", version, "100", "1000", channel, LepTColl, ev, METv, param, w, false);
         }
         if(channel == EMu){
@@ -1343,7 +1347,9 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
           MVAvalueM200 = EvaluateEventMVA("200", "Incl", version, "200", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM250 = EvaluateEventMVA("250", "Incl", version, "100", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM300 = EvaluateEventMVA("300", "Incl", version, "100", "1000", channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM350 = EvaluateEventMVA("350", "Incl", version, "250", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM400 = EvaluateEventMVA("400", "Incl", version, "250", "1000", channel, LepTColl, ev, METv, param, w, false);
+          MVAvalueM450 = EvaluateEventMVA("450", "Incl", version, "100", "1000", channel, LepTColl, ev, METv, param, w, false);
           MVAvalueM500 = EvaluateEventMVA("500", "Incl", version, "150", "1000", channel, LepTColl, ev, METv, param, w, false);
         }
       }
@@ -1355,7 +1361,9 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M200_"+version, MVAvalueM200, w, 400, -1., 1.);
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M250_"+version, MVAvalueM250, w, 400, -1., 1.);
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M300_"+version, MVAvalueM300, w, 400, -1., 1.);
+        FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M350_"+version, MVAvalueM350, w, 400, -1., 1.);
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M400_"+version, MVAvalueM400, w, 400, -1., 1.);
+        FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M450_"+version, MVAvalueM350, w, 400, -1., 1.);
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M500_"+version, MVAvalueM500, w, 400, -1., 1.); 
       }
 
