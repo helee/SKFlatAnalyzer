@@ -1096,7 +1096,10 @@ void HNL_Lepton_FakeRate_MC::GetElFakeRates(TString Method, Lepton* lep,bool ble
       FillHist((prefix + "_cbscore").Data(), lep_cbscore,    weight_ptcorr, 50, -1., 1.);
       FillHist((prefix + "_clscore").Data(), lep_clscore,    weight_ptcorr, 50, -1., 1.);
       
+      std::vector<Lepton*> leps{lep};
+      FillLeptonPlots(param, leps, prefix, weight_ptcorr);
 
+      
     }
   }
   return;
@@ -1334,7 +1337,10 @@ void HNL_Lepton_FakeRate_MC::GetMuFakeRates(TString Method, Lepton*  lep, bool b
       FillHist((prefix + "_blscore").Data(), lep_blscore,    weight_ptcorr, 50, -1., 1.);
       FillHist((prefix + "_cbscore").Data(), lep_cbscore,    weight_ptcorr, 50, -1., 1.);
       FillHist((prefix + "_clscore").Data(), lep_clscore,    weight_ptcorr, 50, -1., 1.);
-      
+
+      std::vector<Lepton*> leps{lep};
+      FillLeptonPlots(param, leps, prefix, weight_ptcorr);
+
     }
   }
   return;
