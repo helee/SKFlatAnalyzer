@@ -1363,7 +1363,7 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringBDT(bool ApplyForSR, TStr
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M300_"+version, MVAvalueM300, w, 400, -1., 1.);
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M350_"+version, MVAvalueM350, w, 400, -1., 1.);
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M400_"+version, MVAvalueM400, w, 400, -1., 1.);
-        FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M450_"+version, MVAvalueM350, w, 400, -1., 1.);
+        FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M450_"+version, MVAvalueM450, w, 400, -1., 1.);
         FillHist("LimitExtraction/"+param.Name+"/"+RegionTag+"BDT/M500_"+version, MVAvalueM500, w, 400, -1., 1.); 
       }
 
