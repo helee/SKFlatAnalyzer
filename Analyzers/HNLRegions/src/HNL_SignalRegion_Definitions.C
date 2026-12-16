@@ -1486,7 +1486,7 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringLowMass(bool ApplyForSR,H
     }
   }
 
-  if(JetColl.size() < 1) return RegionTag+"_MN_Bin1";
+  if(JetColl.size() < 1) return RegionTag+"_MN_bin1";
 
   double Wmass = (JetColl[bestI] + JetColl[bestJ]).M();
   double Nmass = (JetColl[bestI] + JetColl[bestJ] + *leps[0]).M();
@@ -1503,18 +1503,18 @@ TString HNL_RegionDefinitions::RunSignalRegionAK4StringLowMass(bool ApplyForSR,H
   }
   
   if(ApplyForSR){
-    if(Nmass < 300) return  RegionTag+"_MN_Bin2";
-    if(Nmass < 400) return  RegionTag+"_MN_Bin3";
-    if(Nmass < 500) return  RegionTag+"_MN_Bin4";
-    if(Nmass < 750) return  RegionTag+"_MN_Bin5";
-    if(Nmass < 1000) return  RegionTag+"_MN_Bin6";
-    return  RegionTag+"_MN_Bin7";
+    if(Nmass < 300) return  RegionTag+"_MN_bin2";
+    if(Nmass < 400) return  RegionTag+"_MN_bin3";
+    if(Nmass < 500) return  RegionTag+"_MN_bin4";
+    if(Nmass < 750) return  RegionTag+"_MN_bin5";
+    if(Nmass < 1000) return  RegionTag+"_MN_bin6";
+    return  RegionTag+"_MN_bin7";
   }
   else{
-    if(Nmass < 200) return  RegionTag+"_MN_Bin1";
-    if(Nmass < 400) return  RegionTag+"_MN_Bin2";
-    if(Nmass < 750) return  RegionTag+"_MN_Bin3";
-    return  RegionTag+"_MN_Bin4";
+    if(Nmass < 200) return  RegionTag+"_MN_bin1";
+    if(Nmass < 400) return  RegionTag+"_MN_bin2";
+    if(Nmass < 750) return  RegionTag+"_MN_bin3";
+    return  RegionTag+"_MN_bin4";
   }
 }
 
