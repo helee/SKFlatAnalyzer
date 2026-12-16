@@ -1438,14 +1438,21 @@ void HNL_LeptonCore::FillLeptonPlots(AnalyzerParameter& param,std::vector<Lepton
     FillHist(this_region+"/Lepton/"+this_itoa+"_Eta_"+this_region, lep->Eta(), weight, 60, -3.0, 3.);
     FillHist(this_region+"/Lepton/"+this_itoa+"_RelIso_"+this_region, lep->RelIso(), weight, 100, 0.0, 1.);
     FillHist(this_region+"/Lepton/"+this_itoa+"_MiniRelIso_"+this_region, lep->MiniRelIso(), weight, 100, 0.0, 1.);
-
+    
     FillHist(this_region+"/Lepton/"+this_itoa+"_dXY_"+this_region, fabs(lep->dXY()), weight, 500, 0.0, 0.05);
     FillHist(this_region+"/Lepton/"+this_itoa+"_dXYSig_"+this_region, fabs(lep->dXY()/lep->dXYerr()), weight, 100, 0.0, 10);
     FillHist(this_region+"/Lepton/"+this_itoa+"_dZ_"+this_region, fabs(lep->dZ()), weight, 500, 0.0, 0.5);
     FillHist(this_region+"/Lepton/"+this_itoa+"_dZSig_"+this_region, fabs(lep->dZ()/lep->dZerr()), weight, 100, 0.0, 10);
     FillHist(this_region+"/Lepton/"+this_itoa+"_IP3D_"+this_region, fabs(lep->IP3D()), weight, 500, 0.0, 0.5);
     FillHist(this_region+"/Lepton/"+this_itoa+"_IP3DSig_"+this_region, fabs(lep->IP3D()/lep->IP3Derr()), weight, 100, 0.0, 10);
+    
+    FillHist(this_region+"/Lepton/"+this_itoa+"_MiniRelIso_pt_"+this_region, lep->Pt(), lep->MiniRelIso(), weight, 20, 0, 200, 100, 0.0, 1.);
+    FillHist(this_region+"/Lepton/"+this_itoa+"_MVA_pt_"+this_region, lep->Pt(), lep->HNL_MVA_Fake(), weight, 20, 0, 200, 100, -1.0, 1.);
 
+    FillHist(this_region+"/Lepton/"+this_itoa+"_dXY_pt_"+this_region, lep->Pt(), fabs(lep->dXY()), weight,20, 0, 200,  500, 0.0, 0.05);
+    FillHist(this_region+"/Lepton/"+this_itoa+"_IP3D_pt_"+this_region, lep->Pt(), fabs(lep->IP3D()), weight, 20, 0, 200, 500, 0.0, 0.5);
+
+    
     if(lep->LeptonFlavour()==Lepton::ELECTRON){
       Electron *el = (Electron *)lep;
       FillHist(this_region+"/Lepton/"+this_itoa+"_MVANoIso_"+this_region, el->MVANoIso(), weight, 200, -1.0, 1.);

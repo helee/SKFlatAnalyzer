@@ -272,45 +272,81 @@ void HNL_LeptonCore::FillCutflow(AnalyzerParameter param,TString histname, doubl
 
 }
 
-void HNL_LeptonCore::FillLimitInput(HNL_LeptonCore::SearchRegion sr, double event_weight, TString label,  TString hist_path,TString bin_key, TString channel){
+void HNL_LeptonCore::FillLimitInput(
+    HNL_LeptonCore::SearchRegion sr,
+    double event_weight,
+    TString label,
+    TString hist_path,
+    TString bin_key,
+    TString channel)
+{
+    const std::vector<TString> labels =
+        GetLimitLabelsFromRegion(sr, bin_key, channel);
 
-  vector<TString> lables = GetLimitLabelsFromRegion(sr,bin_key,channel);
-  //cout << "bin_key = " << bin_key << " lables size = " << lables.size() << endl;
-  TString histname = GetCutFlowNameFromRegion(sr);
+    const TString histname = GetCutFlowNameFromRegion(sr);
 
-  FillCutflowDef(hist_path,   histname, event_weight,lables, label);
+    FillCutflowDef(hist_path, histname, event_weight, labels, label);
 
-  if(runSyst) return;
-  
-  FillCutflow2D (hist_path+"_2D",   histname, event_weight,lables, label);
-  
-  TString hist_pathLL = hist_path;
-  hist_pathLL=hist_pathLL.ReplaceAll("EE","LL");
-  hist_pathLL=hist_pathLL.ReplaceAll("MuMu","LL");
-  hist_pathLL=hist_pathLL.ReplaceAll("EMu","LL");
-  FillCutflowDef(hist_pathLL,   histname, event_weight,lables, label);
+    if (runSyst) {
+        return;
+    }
 
-  /// Fill SingleBinned                                                                                                                                                                                           
-  vector<HNL_LeptonCore::SearchRegion> SingleBinned = {MuonCR1,        MuonCR2,        MuonCR3, MuonCR3L,       MuonCR3BDT, 
+    FillCutflow2D(hist_path + "_2D", histname, event_weight, labels, label);
 
-    MuonInvBJetCR1, MuonInvMETCR1,MuonInvBJetCR2, MuonInvMETCR2,MuonInvBJetCR3, MuonInvMETCR3,MuonInvBJetCR3L, MuonInvMETCR3L,MuonInvBJetCR3BDT, MuonInvMETCR3BDT,
-                                                       ElectronCR1,    ElectronCR2,    ElectronCR3,    ElectronCR3BDT, 
-						       ElectronInvBJetCR1, ElectronInvMETCR1,ElectronInvBJetCR2, ElectronInvMETCR2,ElectronInvBJetCR3, ElectronInvMETCR3,ElectronInvBJetCR3L, ElectronInvMETCR3L,ElectronInvBJetCR3BDT, ElectronInvMETCR3BDT,
-						       ElectronMuonCR1,ElectronMuonCR2,ElectronMuonCR3,ElectronMuonCR3BDT, 
-						       ElectronMuonInvBJetCR1, ElectronMuonInvMETCR1,ElectronMuonInvBJetCR2, ElectronMuonInvMETCR2,ElectronMuonInvBJetCR3, ElectronMuonInvMETCR3,ElectronMuonInvBJetCR3L, ElectronMuonInvMETCR3L,ElectronMuonInvBJetCR3BDT, ElectronMuonInvMETCR3BDT,
-						       MuonSR1,        MuonSR2,        MuonSR3,        MuonSR3L,MuonSR3BDT,
-                                                       ElectronSR1,    ElectronSR2,    ElectronSR3,    ElectronSR3L,ElectronSR3BDT,
-                                                       ElectronMuonSR1,ElectronMuonSR2,ElectronMuonSR3,ElectronMuonSR3L,ElectronMuonSR3BDT};
+    TString hist_pathLL = hist_path;
+    hist_pathLL.ReplaceAll("EE", "LL");
+    hist_pathLL.ReplaceAll("MuMu", "LL");
+    hist_pathLL.ReplaceAll("EMu", "LL");
 
-  if(std::find(SingleBinned.begin(), SingleBinned.end(), sr) != SingleBinned.end()){
-    FillCutflowDef(hist_path,   histname+"_SingleBin", event_weight,{"SingleBin"}, "SingleBin");
-  }
-  else{
-    cout << "Limit plot error" << endl;
-    exit(EXIT_FAILURE);
-  }
-  return;
+    FillCutflowDef(hist_pathLL, histname, event_weight, labels, label);
+
+    const std::vector<HNL_LeptonCore::SearchRegion> singleBinnedRegions = {
+        MuonCR1, MuonCR2, MuonCR3, MuonCR3L, MuonCR3BDT,
+        MuonInvBJetCR1, MuonInvMETCR1,
+        MuonInvBJetCR2, MuonInvMETCR2,
+        MuonInvBJetCR3, MuonInvMETCR3,
+        MuonInvBJetCR3L, MuonInvMETCR3L,
+        MuonInvBJetCR3BDT, MuonInvMETCR3BDT,
+
+        ElectronCR1, ElectronCR2, ElectronCR3,
+        ElectronCR3BDT, ElectronCR3L,
+        ElectronInvBJetCR1, ElectronInvMETCR1,
+        ElectronInvBJetCR2, ElectronInvMETCR2,
+        ElectronInvBJetCR3, ElectronInvMETCR3,
+        ElectronInvBJetCR3L, ElectronInvMETCR3L,
+        ElectronInvBJetCR3BDT, ElectronInvMETCR3BDT,
+
+        ElectronMuonCR1, ElectronMuonCR2, ElectronMuonCR3,
+        ElectronMuonCR3BDT, ElectronMuonCR3L,
+        ElectronMuonInvBJetCR1, ElectronMuonInvMETCR1,
+        ElectronMuonInvBJetCR2, ElectronMuonInvMETCR2,
+        ElectronMuonInvBJetCR3, ElectronMuonInvMETCR3,
+        ElectronMuonInvBJetCR3L, ElectronMuonInvMETCR3L,
+        ElectronMuonInvBJetCR3BDT, ElectronMuonInvMETCR3BDT,
+
+        MuonSR1, MuonSR2, MuonSR3, MuonSR3L, MuonSR3BDT,
+        ElectronSR1, ElectronSR2, ElectronSR3,
+        ElectronSR3L, ElectronSR3BDT,
+        ElectronMuonSR1, ElectronMuonSR2, ElectronMuonSR3,
+        ElectronMuonSR3L, ElectronMuonSR3BDT
+    };
+
+    if (std::find(singleBinnedRegions.begin(),
+                  singleBinnedRegions.end(),
+                  sr) == singleBinnedRegions.end()) {
+        std::cerr << "Limit plot error" << std::endl;
+        std::exit(EXIT_FAILURE);
+    }
+
+    FillCutflowDef(
+        hist_path,
+        histname + "_SingleBin",
+        event_weight,
+        {"SingleBin"},
+        "SingleBin");
 }
+
+
 void HNL_LeptonCore::FillCutflow(HNL_LeptonCore::SearchRegion sr, double event_weight, TString label,  TString hist_path){
 
   vector<TString> lables = GetLabelsFromRegion(sr);
